@@ -5,6 +5,9 @@ metadata:
   labels:
     {{- include "netdisco.labels" . | nindent 4 }}
     app.kubernetes.io/component: backend
+  {{- with include "netdisco.reloaderAnnotations" . }}
+  {{- . | nindent 2 }}
+  {{- end }}
 spec:
   {{- if not .Values.backend.hpa.enabled }}
   replicas: {{ .Values.backend.replicas }}

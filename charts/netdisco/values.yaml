@@ -229,6 +229,12 @@ eso:
   # -- More KV paths in the same store, e.g. CLI or API credentials kept apart
   # from SNMP. All keys land in one template context, so keep them unique.
   extraVaultPaths: []
+  # -- Add stakater Reloader annotations so pods restart when ESO rewrites the
+  # credentials Secret (template change or Vault rotation). Needs Reloader in
+  # the cluster. Without it, the checksum rollout can race ESO and keep stale
+  # credentials until the next restart.
+  reloader:
+    enabled: false
   # Template rendered into device_auth.yml inside the k8s Secret.
   # Reference Vault keys with {{ .keyname }} notation.
   # See: https://external-secrets.io/latest/guides/templating/

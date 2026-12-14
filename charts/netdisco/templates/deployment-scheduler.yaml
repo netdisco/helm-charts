@@ -6,6 +6,9 @@ metadata:
   labels:
     {{- include "netdisco.labels" . | nindent 4 }}
     app.kubernetes.io/component: scheduler
+  {{- with include "netdisco.reloaderAnnotations" . }}
+  {{- . | nindent 2 }}
+  {{- end }}
 spec:
   replicas: {{ .Values.scheduler.replicas }}
   revisionHistoryLimit: 3

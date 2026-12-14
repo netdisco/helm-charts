@@ -5,6 +5,9 @@ metadata:
   labels:
     {{- include "netdisco.labels" . | nindent 4 }}
     app.kubernetes.io/component: web
+  {{- with include "netdisco.reloaderAnnotations" . }}
+  {{- . | nindent 2 }}
+  {{- end }}
 spec:
   replicas: {{ .Values.web.replicas }}
   revisionHistoryLimit: 3

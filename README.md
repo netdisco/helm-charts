@@ -117,6 +117,8 @@ Vault/ESO Secret (creds) ────┘
 
 Vault Agent injects DB credentials; ESO syncs SNMP `device_auth` from Vault KV into a k8s Secret.
 
+Pods roll when `deviceAuthTemplate` changes, but the init container reads the Secret only at start, and ESO writes it asynchronously. A rollout can therefore pick up the old credentials, and Vault rotations never trigger one. If [Reloader](https://github.com/stakater/Reloader) runs in the cluster, set `eso.reloader.enabled=true` and the Deployments restart whenever the Secret's content changes.
+
 ## Scheduler / worker split for horizontal scaling
 
 By default the backend Deployment runs all three roles in one process: Scheduler (submits jobs on cron), Manager (pulls from PostgreSQL queue), and Poller (executes discovery jobs). Running multiple replicas is unsafe in this mode because every replica's Scheduler submits duplicate jobs every minute.

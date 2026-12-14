@@ -212,3 +212,14 @@ vault.hashicorp.com/agent-inject-template-db-credentials: |
 - name: tmp
   emptyDir: {}
 {{- end }}
+
+{{/*
+Deployment annotations for stakater Reloader: restart pods once ESO has
+rewritten the credentials Secret, not just when the template changes.
+*/}}
+{{- define "netdisco.reloaderAnnotations" -}}
+{{- if and .Values.eso.enabled .Values.eso.reloader.enabled -}}
+annotations:
+  secret.reloader.stakater.com/reload: {{ include "netdisco.fullname" . }}-credentials
+{{- end }}
+{{- end }}
