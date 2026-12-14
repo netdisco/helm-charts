@@ -21,6 +21,9 @@ spec:
         app.kubernetes.io/component: backend
       annotations:
         checksum/config: {{ include (print $.Template.BasePath "/configmap.yaml") . | sha256sum }}
+        {{- if .Values.eso.enabled }}
+        checksum/credentials: {{ include (print $.Template.BasePath "/external-secret.yaml") . | sha256sum }}
+        {{- end }}
         {{- include "netdisco.vaultAnnotations" . | nindent 8 }}
     spec:
       serviceAccountName: {{ include "netdisco.serviceAccountName" . }}
