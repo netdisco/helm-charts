@@ -117,7 +117,7 @@ Vault/ESO Secret (creds) ────┘
 
 Vault Agent injects DB credentials; ESO syncs SNMP `device_auth` from Vault KV into a k8s Secret.
 
-Pods roll when `deviceAuthTemplate` changes, but the init container reads the Secret only at start, and ESO writes it asynchronously. A rollout can therefore pick up the old credentials, and Vault rotations never trigger one. If [Reloader](https://github.com/stakater/Reloader) runs in the cluster, set `eso.reloader.enabled=true` and the Deployments restart whenever the Secret's content changes.
+Pods roll when `deviceAuthTemplate` changes, but the init container reads the Secret only at start, and ESO writes it asynchronously. With Argo CD, the ExternalSecret carries `argocd.argoproj.io/sync-wave: "-1"` (`eso.annotations`), so the Deployments roll only once it is Ready. A change made only in Vault rolls nothing: run `kubectl rollout restart` on the Deployments, or, if [Reloader](https://github.com/stakater/Reloader) runs in the cluster, set `eso.reloader.enabled=true` to restart them whenever the Secret's content changes.
 
 ## Scheduler / worker split for horizontal scaling
 

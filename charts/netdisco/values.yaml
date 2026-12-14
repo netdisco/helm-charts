@@ -235,6 +235,10 @@ eso:
   # credentials until the next restart.
   reloader:
     enabled: false
+  # -- Annotations on the ExternalSecret. The sync wave makes Argo CD wait until
+  # the ExternalSecret is Ready (Secret written) before it rolls the Deployments.
+  annotations:
+    argocd.argoproj.io/sync-wave: "-1"
   # Template rendered into device_auth.yml inside the k8s Secret.
   # Reference Vault keys with {{ .keyname }} notation.
   # See: https://external-secrets.io/latest/guides/templating/
