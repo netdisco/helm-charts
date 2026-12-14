@@ -6,6 +6,9 @@ metadata:
   labels:
     {{- include "netdisco.labels" . | nindent 4 }}
     app.kubernetes.io/component: scheduler
+  {{- with include "netdisco.reloaderAnnotations" . }}
+  {{- . | nindent 2 }}
+  {{- end }}
 spec:
   replicas: {{ .Values.scheduler.replicas }}
   revisionHistoryLimit: 3
@@ -20,6 +23,9 @@ spec:
         app.kubernetes.io/component: scheduler
       annotations:
         checksum/config: {{ include (print $.Template.BasePath "/configmap.yaml") . | sha256sum }}
+        {{- if .Values.eso.enabled }}
+        checksum/credentials: {{ include (print $.Template.BasePath "/external-secret.yaml") . | sha256sum }}
+        {{- end }}
         {{- include "netdisco.vaultAnnotations" . | nindent 8 }}
     spec:
       serviceAccountName: {{ include "netdisco.serviceAccountName" . }}
