@@ -17,13 +17,27 @@ helm repo update
 
 # Quick try-out with the bundled PostgreSQL
 helm install netdisco netdisco/netdisco \
-  --set postgresql.enabled=true
+  --set postgresql.enabled=true \
+  --set persistence.accessMode=ReadWriteOnce
 
 # OpenShift / external PostgreSQL
 helm install netdisco netdisco/netdisco \
   --set db.host=mypostgres.example.com \
   --set db.password=secret \
   --set route.host=netdisco.apps.mycluster.example.com
+```
+
+The `nd-site-local` volume is shared by all Netdisco pods and defaults to `ReadWriteMany`, which needs a storage class that supports it. `ReadWriteOnce` suits single-node clusters such as kind; on several nodes, pods scheduled away from the volume will not start.
+
+Image tags before 2.123001 need two extra variables for the db-init job:
+
+```yaml
+backend:
+  env:
+    - name: NETDISCO_CURRENT_PG_VERSION
+      value: "18"
+    - name: DEPLOY_ADMIN_USER
+      value: "YES"
 ```
 
 Show the chart's full default values with:

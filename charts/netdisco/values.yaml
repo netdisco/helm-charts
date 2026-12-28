@@ -17,6 +17,7 @@ db:
   port: 5432
   name: netdisco
   user: netdisco
+  # empty with postgresql.enabled: postgresql.password is used
   password: ""
   # name of an existing Secret with keys: db-password
   existingSecret: ""
