@@ -36,6 +36,15 @@ jobs:
             -f charts/netdisco/values-test.yaml > /dev/null
           echo "::endgroup::"
 
+          echo "::group::README quick try-out (passwords must match)"
+          helm template netdisco charts/netdisco \
+            --set postgresql.enabled=true \
+            --set persistence.accessMode=ReadWriteOnce \
+            --set postgresql.password=ci-secret > /tmp/quick.yaml
+          grep -q '^  postgres-password: "ci-secret"$' /tmp/quick.yaml
+          grep -q '^  db-password: "ci-secret"$' /tmp/quick.yaml
+          echo "::endgroup::"
+
           echo "::group::values-openshift.yaml (external postgres)"
           helm template netdisco charts/netdisco \
             -f charts/netdisco/values-openshift.yaml > /dev/null
