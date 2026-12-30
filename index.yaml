@@ -3,6 +3,29 @@ entries:
   netdisco:
   - apiVersion: v2
     appVersion: latest
+    created: "2026-12-30T20:58:42.030338577Z"
+    description: Netdisco - Open Source Network Management
+    digest: 41b4e8facd022f37055f27cd39b626270f13f4a1011a44ffc9b9feac00b9d7e0
+    home: https://netdisco.org
+    keywords:
+    - netdisco
+    - network
+    - snmp
+    - management
+    maintainers:
+    - name: netdisco
+      url: https://github.com/netdisco
+    name: netdisco
+    sources:
+    - https://github.com/netdisco/helm-charts
+    - https://github.com/netdisco/netdisco-docker
+    - https://github.com/netdisco/netdisco
+    type: application
+    urls:
+    - https://github.com/netdisco/helm-charts/releases/download/netdisco-0.5.9/netdisco-0.5.9.tgz
+    version: 0.5.9
+  - apiVersion: v2
+    appVersion: latest
     created: "2026-12-14T16:05:29.236311258Z"
     description: Netdisco - Open Source Network Management
     digest: 3a80f383ffaf7ccc7f6fa1236f42f3227bdf8c664ca9ae09eee733253c571d4f
@@ -346,4 +369,4 @@ entries:
     urls:
     - https://github.com/netdisco/helm-charts/releases/download/netdisco-0.1.0/netdisco-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-14T16:05:29.236378557Z"
+generated: "2026-12-30T20:58:42.030404195Z"
